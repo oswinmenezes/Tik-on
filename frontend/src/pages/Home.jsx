@@ -22,7 +22,7 @@ export default function Home() {
         <div className="container hero-inner">
           <div className="hero-content anim-fade-1">
             <div className="hero-badge">
-              <span className="live-dot" /> D-LAND is Live on Algorand
+              <span className="live-dot" /> Tock-it is Live on Algorand
             </div>
             <h1 className="hero-title">
               Buy and Sell <span>Verified</span> Properties on Blockchain
@@ -82,7 +82,7 @@ export default function Home() {
       <section className="section bg-light">
         <div className="container">
           <div className="text-center anim-fade">
-            <h2 className="section-title">How D-LAND Works</h2>
+            <h2 className="section-title">How Tock-it Works</h2>
             <p className="section-sub">A unified platform to verify, list, and trade real estate securely without middlemen.</p>
           </div>
 
@@ -126,7 +126,7 @@ export default function Home() {
       <section className="section bg-light border-y">
         <div className="container container-sm text-center anim-fade">
           <div className="section-chip"><ShieldCheck size={14} /> Built on Trust</div>
-          <h2 className="section-title">Why Trust D-LAND?</h2>
+          <h2 className="section-title">Why Trust Tock-it?</h2>
           <p className="section-sub" style={{ marginBottom: 40 }}>
             Real estate transactions are historically slow and prone to fraud. We use web3 technology to solve this.
           </p>
@@ -156,7 +156,7 @@ export default function Home() {
       <section className="section cta-section">
         <div className="container text-center anim-fade">
           <h2>Ready to transform your real estate experience?</h2>
-          <p>Join the thousands of users already trading properties securely on D-LAND.</p>
+          <p>Join the thousands of users already trading properties securely on Tock-it.</p>
           <div className="flex justify-center gap-12 mt-12" style={{ marginTop: 24 }}>
             <Link to="/sell" className="btn btn-primary btn-lg">List Your Property</Link>
             <Link to="/ownership-check" className="btn btn-outline btn-lg" style={{ background: 'transparent', color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}>Verify an Ownership</Link>

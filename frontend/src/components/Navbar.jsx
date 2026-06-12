@@ -47,7 +47,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="nav-logo" onClick={() => setMobileOpen(false)}>
           {/* <div className="nav-logo-mark">D</div> */}
-          <span className="nav-logo-text">D‑LAND</span>
+          <span className="nav-logo-text">TOCK-IT</span>
         </Link>
 
         {/* Center links */}

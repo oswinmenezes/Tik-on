@@ -21,10 +21,10 @@ export default function Activity() {
     try {
       setLoading(true)
       const [resList, resReq, resBuyerReq, resEsc] = await Promise.all([
-        fetch(`http://127.0.0.1:5000/api/seller-properties/${wallet.address}`),
-        fetch(`http://127.0.0.1:5000/api/seller-requests/${wallet.address}`),
-        fetch(`http://127.0.0.1:5000/api/buyer-requests/${wallet.address}`),
-        fetch(`http://127.0.0.1:5000/api/escrows/${wallet.address}`)
+        fetch(`http://127.0.0.1:1000/api/seller-properties/${wallet.address}`),
+        fetch(`http://127.0.0.1:1000/api/seller-requests/${wallet.address}`),
+        fetch(`http://127.0.0.1:1000/api/buyer-requests/${wallet.address}`),
+        fetch(`http://127.0.0.1:1000/api/escrows/${wallet.address}`)
       ])
 
       const dList = await resList.json()
@@ -73,7 +73,7 @@ export default function Activity() {
 
   const handleAcceptDeal = async (reqId) => {
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/accept-deal', {
+      const res = await fetch('http://127.0.0.1:1000/api/accept-deal', {
         method: 'POST',
         body: JSON.stringify({ request_id: reqId })
       })
@@ -93,7 +93,7 @@ export default function Activity() {
 
   const handleListProperty = async (propertyId) => {
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/list-property', {
+      const res = await fetch('http://127.0.0.1:1000/api/list-property', {
         method: 'POST',
         body: JSON.stringify({ property_id: propertyId })
       })
@@ -113,7 +113,7 @@ export default function Activity() {
   const handleExpireEscrow = async (escrowId) => {
     if (!window.confirm("Has the buyer failed to upload the final UTR payment in time? This will forcefully revert the frozen Token back to your wallet using Clawback.")) return;
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/escrow/expire', {
+      const res = await fetch('http://127.0.0.1:1000/api/escrow/expire', {
         method: 'POST',
         body: JSON.stringify({ escrow_id: escrowId })
       })
@@ -361,7 +361,7 @@ export default function Activity() {
                 </div>
                 <h2 className="mb-12">Identity Verified</h2>
                 <p className="text-gray mb-32 max-w-md mx-auto">
-                  Your identity has been successfully verified. You have full access to list properties and initiate purchases on D-LAND.
+                  Your identity has been successfully verified. You have full access to list properties and initiate purchases on Tock-it.
                 </p>
                 <div className="inline-block text-left bg-surface-2 p-24 rounded-lg border border-border w-full max-w-md">
                   <div className="flex justify-between border-b border-border pb-12 mb-12">

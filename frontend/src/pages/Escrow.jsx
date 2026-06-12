@@ -33,7 +33,7 @@ export default function Escrow() {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`http://127.0.0.1:5000/api/escrow/detail/${id}`)
+    fetch(`http://127.0.0.1:1000/api/escrow/detail/${id}`)
       .then(res => res.json())
       .then(data => {
         if (data.success) {
@@ -59,7 +59,7 @@ export default function Escrow() {
     setLoading(true)
     try {
       if (type === 'token') {
-        const res = await fetch(`http://127.0.0.1:5000/api/escrow/build-lock-token-tx/${id}`)
+        const res = await fetch(`http://127.0.0.1:1000/api/escrow/build-lock-token-tx/${id}`)
         const d = await res.json()
         if(!d.success) throw new Error(d.error)
 
@@ -85,7 +85,7 @@ export default function Escrow() {
         const signedB64 = window.btoa(binaryResult)
 
         // Ship it!
-        const submitRes = await fetch(`http://127.0.0.1:5000/api/escrow/submit-signed-lock`, {
+        const submitRes = await fetch(`http://127.0.0.1:1000/api/escrow/submit-signed-lock`, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
@@ -103,7 +103,7 @@ export default function Escrow() {
       } else {
         // Payment happens via the Buyer's Pera Wallet
         // 1. Fetch the raw, unsigned transaction from the backend
-        const res = await fetch(`http://127.0.0.1:5000/api/escrow/build-lock-payment-tx/${id}`)
+        const res = await fetch(`http://127.0.0.1:1000/api/escrow/build-lock-payment-tx/${id}`)
         const d = await res.json()
         if(!d.success) throw new Error(d.error)
 
@@ -141,7 +141,7 @@ export default function Escrow() {
         }
         const signedB64 = window.btoa(binaryResult)
         
-        const submitRes = await fetch(`http://127.0.0.1:5000/api/escrow/submit-signed-lock`, {
+        const submitRes = await fetch(`http://127.0.0.1:1000/api/escrow/submit-signed-lock`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ escrow_id: id, signed_b64: signedB64, lock_type: type })
@@ -171,7 +171,7 @@ export default function Escrow() {
     if (!utrNumber) return alert('Please enter UTR number');
     setLoading(true);
     try {
-      const res = await fetch(`http://127.0.0.1:5000/api/escrow/upload-utr`, {
+      const res = await fetch(`http://127.0.0.1:1000/api/escrow/upload-utr`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ escrow_id: id, utr_number: utrNumber })
@@ -188,7 +188,7 @@ export default function Escrow() {
   const approveUtr = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://127.0.0.1:5000/api/escrow/settle-offchain`, {
+      const res = await fetch(`http://127.0.0.1:1000/api/escrow/settle-offchain`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ escrow_id: id })
@@ -206,7 +206,7 @@ export default function Escrow() {
     if (!window.confirm("Has the buyer failed to provide valid payment? This will forcefully revert the frozen Token back to your wallet using Clawback.")) return;
     setLoading(true);
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/escrow/expire', {
+      const res = await fetch('http://127.0.0.1:1000/api/escrow/expire', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ escrow_id: id })

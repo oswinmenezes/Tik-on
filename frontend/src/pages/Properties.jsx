@@ -16,7 +16,7 @@ export default function Marketplace() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://127.0.0.1:5000/api/listings')
+    fetch('http://127.0.0.1:1000/api/listings')
       .then(res => res.json())
       .then(data => {
         if (data.success) {

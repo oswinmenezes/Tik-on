@@ -19,7 +19,7 @@ export default function PropertyDetail() {
   const [fetchLoading, setFetchLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://127.0.0.1:5000/api/listings')
+    fetch('http://127.0.0.1:1000/api/listings')
       .then(res => res.json())
       .then(data => {
         if (data.success) {
@@ -83,7 +83,7 @@ export default function PropertyDetail() {
     if (!isConnected) return navigate('/')
     try {
       setLoading(true)
-      const res = await fetch('http://127.0.0.1:5000/api/buy-request', {
+      const res = await fetch('http://127.0.0.1:1000/api/buy-request', {
         method: 'POST',
         body: JSON.stringify({
           listing_id: property.id,

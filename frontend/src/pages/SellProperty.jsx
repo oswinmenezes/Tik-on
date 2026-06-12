@@ -33,7 +33,7 @@ export default function SellProperty() {
         rera_id: isFlat ? flatForm.reraId : landForm.surveyNo
       }
 
-      const response = await fetch('http://127.0.0.1:5000/api/verify', {
+      const response = await fetch('http://127.0.0.1:1000/api/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -68,7 +68,7 @@ export default function SellProperty() {
       }
 
       // Step 1: Initiate Tokenisation
-      const initRes = await fetch('http://127.0.0.1:5000/api/tokenise', {
+      const initRes = await fetch('http://127.0.0.1:1000/api/tokenise', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -113,7 +113,7 @@ export default function SellProperty() {
         expiry_days: payload.expiry_days
       };
 
-      const compRes = await fetch('http://127.0.0.1:5000/api/tokenise-complete', {
+      const compRes = await fetch('http://127.0.0.1:1000/api/tokenise-complete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(completePayload)
@@ -141,7 +141,7 @@ export default function SellProperty() {
       <div className="mk-header">
         <div className="container text-center anim-fade">
           <h1>Sell Property</h1>
-          <p>List your flat or land on D-LAND. Verified via Govt. records and minted on Algorand.</p>
+          <p>List your flat or land on Tock-it. Verified via Govt. records and minted on Algorand.</p>
         </div>
       </div>
 
@@ -169,19 +169,19 @@ export default function SellProperty() {
 
                 {tab === 'flat' ? (
                   <>
-                    <div className="grid-2 mb-16">
+                    <div className="form-group mb-16">
+                      <label className="form-label">RERA Registration ID <span>*</span></label>
+                      <input required type="text" className="form-input" placeholder="e.g. P519000..." value={flatForm.reraId} onChange={e => setFlatForm({ ...flatForm, reraId: e.target.value })} />
+                    </div>
+                    <div className="grid-2 mb-24">
                       <div className="form-group">
-                        <label className="form-label">RERA Registration ID <span>*</span></label>
-                        <input required type="text" className="form-input" placeholder="e.g. P519000..." value={flatForm.reraId} onChange={e => setFlatForm({ ...flatForm, reraId: e.target.value })} />
+                        <label className="form-label">Asking Price (algo) <span>*</span></label>
+                        <input required type="number" className="form-input text-lg" placeholder="e.g. 15000000" value={flatForm.price} onChange={e => setFlatForm({ ...flatForm, price: e.target.value })} />
                       </div>
-                    </div>
-                    <div className="form-group mb-24">
-                      <label className="form-label">Asking Price (algo) <span>*</span></label>
-                      <input required type="number" className="form-input text-lg" placeholder="e.g. 15000000" value={flatForm.price} onChange={e => setFlatForm({ ...flatForm, price: e.target.value })} />
-                    </div>
-                    <div className="form-group mb-24">
-                      <label className="form-label">Fiat Payment Expiry (Days) <span>*</span></label>
-                      <input required type="number" className="form-input" placeholder="e.g. 7" value={flatForm.expiryDays} onChange={e => setFlatForm({ ...flatForm, expiryDays: e.target.value })} min="1" max="90" />
+                      <div className="form-group">
+                        <label className="form-label">Fiat Payment Expiry (Days) <span>*</span></label>
+                        <input required type="number" className="form-input" placeholder="e.g. 7" value={flatForm.expiryDays} onChange={e => setFlatForm({ ...flatForm, expiryDays: e.target.value })} min="1" max="90" />
+                      </div>
                     </div>
                   </>
                 ) : (
@@ -190,13 +190,15 @@ export default function SellProperty() {
                       <label className="form-label">Survey Number <span>*</span></label>
                       <input required type="text" className="form-input" placeholder="e.g. SRV/NAS/..." value={landForm.surveyNo} onChange={e => setLandForm({ ...landForm, surveyNo: e.target.value })} />
                     </div>
-                    <div className="form-group mb-24">
-                      <label className="form-label">Asking Price (algo) <span>*</span></label>
-                      <input required type="number" className="form-input text-lg" placeholder="e.g. 5000000" value={landForm.price} onChange={e => setLandForm({ ...landForm, price: e.target.value })} />
-                    </div>
-                    <div className="form-group mb-24">
-                      <label className="form-label">Fiat Payment Expiry (Days) <span>*</span></label>
-                      <input required type="number" className="form-input" placeholder="e.g. 7" value={landForm.expiryDays} onChange={e => setLandForm({ ...landForm, expiryDays: e.target.value })} min="1" max="90" />
+                    <div className="grid-2 mb-24">
+                      <div className="form-group">
+                        <label className="form-label">Asking Price (algo) <span>*</span></label>
+                        <input required type="number" className="form-input text-lg" placeholder="e.g. 5000000" value={landForm.price} onChange={e => setLandForm({ ...landForm, price: e.target.value })} />
+                      </div>
+                      <div className="form-group">
+                        <label className="form-label">Fiat Payment Expiry (Days) <span>*</span></label>
+                        <input required type="number" className="form-input" placeholder="e.g. 7" value={landForm.expiryDays} onChange={e => setLandForm({ ...landForm, expiryDays: e.target.value })} min="1" max="90" />
+                      </div>
                     </div>
                   </>
                 )}
@@ -256,7 +258,7 @@ export default function SellProperty() {
                 <div className="font-bold text-sm text-primary-deep flex items-center gap-8 mb-8"><Zap size={14} /> Algorand Tokenization Preview</div>
                 <div className="flex justify-between text-xs mb-4"><span className="text-gray">Network</span><span className="font-bold">Algorand Mainnet</span></div>
                 <div className="flex justify-between text-xs mb-4"><span className="text-gray">Asset Type</span><span className="font-bold">ASA (Fractional: No)</span></div>
-                <div className="flex justify-between text-xs"><span className="text-gray">Smart Contract</span><span className="font-bold">D-LAND Atomic Escrow v2</span></div>
+                <div className="flex justify-between text-xs"><span className="text-gray">Smart Contract</span><span className="font-bold">Tock-it Atomic Escrow v2</span></div>
               </div>
             </div>
 
@@ -274,7 +276,7 @@ export default function SellProperty() {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-success text-white mb-24 shadow-md">
               <CheckCircle size={40} />
             </div>
-            <h2 className="mb-12">Property Listed on D-LAND!</h2>
+            <h2 className="mb-12">Property Listed on Tock-it!</h2>
             <p className="text-gray mb-16 max-w-md mx-auto">
               Your property token(s) have been minted and locked in the smart contract. Your listing is now public.
             </p>

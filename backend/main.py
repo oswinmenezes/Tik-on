@@ -1,5 +1,5 @@
 """
-main.py  –  Flask REST API for D-Land tokenisation
+main.py  –  Flask REST API for Tock-it tokenisation
 ───────────────────────────────────────────────────
 POST /api/tokenise
   Body (JSON):
